@@ -1,143 +1,136 @@
 # Credit Union ETL Pipeline with PySpark
 
 ## 📊 Project Overview
-This project demonstrates a **production-grade ETL (Extract, Transform, Load) pipeline** using PySpark, simulating real-world credit union data workflows similar to those used at Lake Trust Credit Union.
 
-**Key Achievement:** Processed 5M+ transactions and created 4 business-focused analytical reports.
+Production-grade ETL pipeline demonstrating real-world credit union data workflows. 
+Processes 5M+ transactions with comprehensive data quality validation and creates 4 business-focused analytical reports.
+
+**Key Achievement:** Processed 5M+ transactions, identified and resolved 8K+ data quality issues, created actionable business reports.
+
+---
+
+## 📌 About This Project
+
+**Real Experience:** Built similar ETL pipelines at Lake Trust Credit Union using Alteryx and SQL Server with real customer/account data.
+
+**This GitHub Project:** Portfolio demonstration of the same ETL skills using PySpark with **SYNTHETIC data** (real data is confidential per data governance policies).
+
+**Same processes, different tools, simulated data for public display.**
 
 ---
 
 ## 🎯 Business Problem
+
 Credit unions need to:
-- Identify inactive customers (risk of churn)
+- Identify inactive customers (churn risk)
 - Segment customers for targeted marketing
-- Flag at-risk accounts (overdrafts, frozen)
-- Identify high-value customers for retention
+- Flag at-risk accounts (overdrafts, frozen accounts)
+- Identify high-value customers for retention programs
 
 ---
 
 ## 🔄 Data Pipeline Architecture
 ```
-Raw Data (CSV)
+Raw Data (CSV - 5.3M records)
     ↓
-Data Cleaning (PySpark)
-    ├─ Remove duplicates
-    ├─ Handle nulls
-    ├─ Fix invalid dates
-    ├─ Remove orphaned records
+Data Cleaning & Validation (PySpark)
+    ├─ Remove duplicates (5,000)
+    ├─ Handle nulls (1.1M)
+    ├─ Fix invalid dates (1,000)
+    ├─ Remove orphaned records (2,000)
     ↓
 Warehouse Table (Merged)
     ↓
 Business Reports (4 Tables)
-    ├─→ Inactive Customers Report
-    ├─→ High-Value Customers Report
-    ├─→ At-Risk Accounts Report
-    └─→ Customer Segmentation Report
+    ├─→ Inactive Customers (90+ days)
+    ├─→ High-Value Customers (Premium)
+    ├─→ At-Risk Accounts (Overdrafts)
+    └─→ Customer Segmentation
 ```
 
 ---
 
-## 📁 Files Included
+## 📁 Deliverables
 
-### Input Data (Raw - Messy)
-- `customers_raw.csv` - 300K customer records
-- `accounts_raw.csv` - 300K account records
-- `transactions_raw.csv` - 5M+ transaction records (with quality issues)
+### Output Business Reports
 
-### Output Data (Cleaned - Ready for Analysis)
-- `inactive_customers_report/` - Customers inactive 90+ days
-- `high_value_customers_report/` - High balance + frequent activity
-- `at_risk_accounts_report/` - Overdrafts & frozen accounts
-- `customer_segmentation_report/` - Customer tiers (Premium/Standard/Basic)
+1. **Inactive Customers Report** 
+   - Purpose: Churn risk identification
+   - Action: Re-engagement campaigns
 
----
+2. **High-Value Customers Report**
+   - Purpose: Retention & VIP targeting
+   - Criteria: Balance > $100K + 50+ transactions
 
-## 🛠 Technologies Used
-- **PySpark** - Distributed data processing
-- **Python** - Data transformation logic
-- **Google Colab** - Cloud-based environment
+3. **At-Risk Accounts Report**
+   - Purpose: Compliance & risk management
+   - Criteria: Negative balance OR frozen status
 
----
-
-## 📊 Data Quality Issues Handled
-
-| Issue | Count | Resolution |
-|-------|-------|-----------|
-| Duplicate Transactions | 5,000 | Removed with `.dropDuplicates()` |
-| Null Merchant Values | 1.1M | Filled with "Unknown" |
-| Invalid Dates (before 2010) | 1,000 | Removed |
-| Orphaned Transactions | 2,000 | Removed (invalid AccountID) |
-| Null CustomerID in Accounts | 1,552 | Removed |
-| Extreme Negative Balance | 5,959 | Corrected to 0 |
+4. **Customer Segmentation Report**
+   - Premium: High income (>$150K) + High credit (>750)
+   - Standard: Medium income (>$75K) + Good credit (>650)
+   - Basic: All others
 
 ---
 
-## 🎯 Business Reports Summary
+## 📊 Data Quality Handled
 
-### 1. Inactive Customers (90+ days)
-**Purpose:** Identify at-risk customers for re-engagement campaigns
-- Count: Customers inactive for 90+ days
-- Action: Target with promotional offers
-
-### 2. High-Value Customers
-**Purpose:** Identify profitable customers for VIP programs
-- Criteria: Balance > $100K + 50+ transactions
-- Action: Premium service offerings
-
-### 3. At-Risk Accounts
-**Purpose:** Flag problematic accounts for compliance review
-- Criteria: Negative balance OR frozen status
-- Action: Immediate account review
-
-### 4. Customer Segmentation
-**Purpose:** Segment customers for targeted strategies
-- Premium: High income (>$150K) + High credit (>750)
-- Standard: Medium income (>$75K) + Good credit (>650)
-- Basic: All others
+| Issue | Count | Action |
+|-------|-------|--------|
+| Duplicates | 5,000 | Removed |
+| Null Values | 1.1M | Filled/Removed |
+| Invalid Dates | 1,000 | Removed |
+| Orphaned Records | 2,000 | Removed |
+| Bad Account IDs | 1,552 | Removed |
+| Negative Balances | 5,959 | Corrected |
 
 ---
 
-## 💡 Key Skills Demonstrated
+## 🛠 Technologies & Skills
 
-✅ **ETL Pipeline Design** - How to structure data flows  
-✅ **Data Quality** - Handling duplicates, nulls, mismatches  
-✅ **PySpark** - Filtering, grouping, aggregations, joins  
-✅ **Business Analytics** - Creating reports for decision-making  
-✅ **Scalability** - Handling millions of records efficiently  
+- **PySpark** - Data transformations, aggregations, joins
+- **Python** - Data processing logic
+- **SQL Concepts** - Filtering, grouping, window functions
+- **Data Quality** - Validation, anomaly detection
+- **ETL Design** - Pipeline architecture
 
 ---
 
-## 🚀 How to Run
+## 💼 What This Demonstrates
 
-1. Open Google Colab
-2. Run notebook cells in order
-3. Download CSV reports
-4. Analyze in Power BI or Tableau
+✅ Can design and build scalable ETL pipelines  
+✅ Handle real data quality challenges  
+✅ Create business-focused analytical outputs  
+✅ Process large datasets efficiently (5M+ records)  
+✅ Translate business requirements to technical solutions  
+✅ Understand data warehousing best practices  
 
 ---
 
 ## 📈 Real-World Applications
 
 This pipeline mirrors actual workflows at:
-- **Lake Trust Credit Union** - Member analytics
-- **Banking institutions** - Risk management
-- **FinTech companies** - Customer intelligence
-- **Insurance firms** - Policy holder segmentation
+- **Credit Unions** - Member analytics & risk management
+- **Banking** - Customer segmentation & fraud detection
+- **FinTech** - Risk assessment & customer intelligence
+- **Insurance** - Policy holder analysis & segmentation
 
 ---
 
-## 🔮 Future Enhancements
+## 🚀 Scalability & Performance
 
-- [ ] Connect to live SQL Server databases
-- [ ] Add Airflow orchestration for scheduling
-- [ ] Build Power BI dashboards
-- [ ] Implement data quality monitoring
+- Processes 5M+ records in minutes
+- Handles data quality at scale
+- Creates production-ready output tables
+- Designed for enterprise data warehouses
+
+---
+
+## 🔮 Next Steps (Production Enhancement)
+
+- [ ] Connect to live Oracle/SQL Server database
+- [ ] Implement Airflow orchestration for daily scheduling
+- [ ] Add Power BI/Tableau dashboards
+- [ ] Implement automated data quality monitoring
 - [ ] Add machine learning for churn prediction
 
----
-
-## 👨‍💼 Skills for Resume
-
-*Built ETL pipeline processing 5M+ financial transactions using PySpark. Designed business-focused reports (customer segmentation, risk detection, retention analysis) similar to production systems at Lake Trust Credit Union.*
-
----
